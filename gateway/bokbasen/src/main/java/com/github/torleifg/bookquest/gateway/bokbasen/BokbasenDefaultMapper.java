@@ -3,14 +3,13 @@ package com.github.torleifg.bookquest.gateway.bokbasen;
 import com.github.torleifg.bookquest.core.domain.*;
 import org.editeur.ns.onix._3_1.reference.*;
 import org.editeur.ns.onix._3_1.reference.Contributor;
+import org.editeur.ns.onix._3_1.reference.Date;
 import org.editeur.ns.onix._3_1.reference.Language;
 
 import java.io.Serializable;
 import java.net.URI;
+import java.util.*;
 import java.util.Collection;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
 import java.util.stream.Stream;
 
 class BokbasenDefaultMapper implements BokbasenMapper {
@@ -192,7 +191,7 @@ class BokbasenDefaultMapper implements BokbasenMapper {
             publishingDetail.getContent().stream()
                     .filter(PublishingDate.class::isInstance)
                     .map(PublishingDate.class::cast)
-                    .filter(publishingDate -> publishingDate.getPublishingDateRole().getValue() == List163.fromValue("01"))
+                    .filter(publishingDate -> publishingDate.getPublishingDateRole().getValue() == List163.fromValue("37"))
                     .map(PublishingDate::getDate)
                     .map(Date::getValue)
                     .findFirst()
@@ -206,8 +205,10 @@ class BokbasenDefaultMapper implements BokbasenMapper {
                     .filter(textContent -> textContent.getTextType().getValue() == List153.fromValue("03"))
                     .map(TextContent::getText)
                     .flatMap(Collection::stream)
-                    .filter(text -> text.getTextformat().value().equals("06"))
+                    .filter(text -> text.getTextformat() == List34.fromValue("06"))
+                    .min(Comparator.comparingInt(text -> text.getLanguage() == List74.fromValue("nob") ? 0 : 1))
                     .map(Text::getContent)
+                    .stream()
                     .flatMap(Collection::stream)
                     .map(Serializable::toString)
                     .findFirst()

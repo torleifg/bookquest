@@ -133,14 +133,24 @@ class BokbasenDefaultMapperTests {
         var publishedYear = objectFactory.createPublishingDate();
 
         var publishingDateRole = objectFactory.createPublishingDateRole();
-        publishingDateRole.setValue(List163.fromValue("01"));
+        publishingDateRole.setValue(List163.fromValue("37"));
         publishedYear.setPublishingDateRole(publishingDateRole);
 
         var date = objectFactory.createDate();
         date.setValue("1970");
         publishedYear.setDate(date);
 
-        publishingDetail.getContent().addAll(List.of(publisher, publishedYear));
+        var inSaleDate = objectFactory.createPublishingDate();
+
+        var inSaleDateRole = objectFactory.createPublishingDateRole();
+        inSaleDateRole.setValue(List163.fromValue("01"));
+        inSaleDate.setPublishingDateRole(inSaleDateRole);
+
+        var inSaleDateValue = objectFactory.createDate();
+        inSaleDateValue.setValue("20260215");
+        inSaleDate.setDate(inSaleDateValue);
+
+        publishingDetail.getContent().addAll(List.of(publisher, inSaleDate, publishedYear));
         product.setPublishingDetail(publishingDetail);
 
         var collateralDetail = objectFactory.createCollateralDetail();
@@ -151,10 +161,17 @@ class BokbasenDefaultMapperTests {
         textType.setValue(List153.fromValue("03"));
         description.setTextType(textType);
 
-        var text = objectFactory.createText();
-        text.setTextformat(List34.fromValue("06"));
-        text.getContent().add("description");
-        description.getText().add(text);
+        var english = objectFactory.createText();
+        english.setTextformat(List34.fromValue("06"));
+        english.setLanguage(List74.fromValue("eng"));
+        english.getContent().add("english description");
+
+        var norwegian = objectFactory.createText();
+        norwegian.setTextformat(List34.fromValue("06"));
+        norwegian.setLanguage(List74.fromValue("nob"));
+        norwegian.getContent().add("description");
+
+        description.getText().addAll(List.of(english, norwegian));
 
         collateralDetail.getTextContent().add(description);
 
