@@ -70,7 +70,7 @@ class HarvesterTests {
 
         verify(stateService, times(2)).get(any());
         verify(bookService, times(1)).save(anyList());
-        verify(stateService, times(1)).update(any(), any());
+        verify(stateService, times(2)).update(any(), any());
     }
 
     @Test
