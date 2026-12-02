@@ -48,15 +48,12 @@ class BokbasenGateway implements GatewayService {
         final List<Book> books = new ArrayList<>();
 
         for (final var product : products) {
-            final DescriptiveDetail descriptiveDetail = product.getDescriptiveDetail();
-
-            if (!isBook(descriptiveDetail)) {
+            if (isDeleted(product.getNotificationType())) {
+                books.add(mapper.from(product.getRecordReference().getValue()));
                 continue;
             }
 
-            if (isDeleted(product.getNotificationType())) {
-                books.add(mapper.from(product.getRecordReference().getValue()));
-            } else {
+            if (isBook(product.getDescriptiveDetail())) {
                 books.add(mapper.from(product));
             }
         }
@@ -95,6 +92,6 @@ class BokbasenGateway implements GatewayService {
     }
 
     private static boolean isDeleted(NotificationType notificationType) {
-        return notificationType.getValue() == List1.fromValue("05");
+        return notificationType != null && notificationType.getValue() == List1.fromValue("05");
     }
 }

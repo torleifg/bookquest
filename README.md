@@ -8,7 +8,7 @@ like MARC21 and ONIX 3.
 ## Technologies
 
 - Spring Boot & PostgreSQL
-- **[Multilingual-E5-small](https://huggingface.co/intfloat/multilingual-e5-small)**: Pre-trained model used for 
+- **[Multilingual-E5-small](https://huggingface.co/intfloat/multilingual-e5-small)**: Pre-trained model used for
   generating text embeddings.
 - **[pgvector](https://github.com/pgvector/pgvector)**: A PostgreSQL extension for storing and querying vectors, used as
   the vector store in the search engine.
@@ -33,7 +33,7 @@ Available options:
 - oai-pmh
 - bibbi
 - bokbasen
- 
+
 **Example:**
 
 ```
@@ -55,7 +55,7 @@ Run the following command in the project directory:
 docker compose -f compose-app.yml up 
 ```
 
-**Note**: 
+**Note**:
 The first run may take some time as it will download the necessary embedding models. Once the models are in place, the
 application will be ready for use.
 
@@ -109,14 +109,15 @@ application will be ready for use.
 
 ## Use the search engine
 
-The hybrid search is based on Reciprocal Rank Fusion (RRF), an algorithm used for combining multiple ranked lists of 
+The hybrid search is based on Reciprocal Rank Fusion (RRF), an algorithm used for combining multiple ranked lists of
 search results to improve the overall ranking quality, in this case to combine full-text and semantic search results.
 
 ### GUI
 
-Visit http://localhost:8080 in the browser and watch the results as the metadata harvesting progresses. The 
-welcome page shows the last modified books (that has a description and cover image). Enter a query for hybrid search. 
-Clicking on the title of a book will show semantically similar books.
+Visit http://localhost:8080 in the browser and watch the results as the metadata harvesting progresses. The
+welcome page shows the most recently published books (that have a description and cover image), ordered by published
+year. Queries of three words or fewer use full-text search only; longer queries use hybrid search. Clicking on the title
+of a book will show semantically similar books.
 
 ### API (build your own frontend)
 
@@ -125,9 +126,9 @@ Visit http://localhost:8080/swagger-ui.html in the browser to read and/or downlo
 ## Gateway
 
 The gateway abstracts away the details of the external services and transforms metadata from the external services into
-a common model. The application supports three gateways: OAI-PMH (MARC21), Bokbasen (ONIX) and Bibbi. 
+a common model. The application supports three gateways: OAI-PMH (MARC21), Bokbasen (ONIX) and Bibbi.
 
-**Custom mappers can be implemented as needed.** Look into the Config class of the relevant gateway. 
+**Custom mappers can be implemented as needed.** Look into the Config class of the relevant gateway.
 
 ### OAI-PMH
 
@@ -143,7 +144,9 @@ Additional documentation for OAI-PMH from Biblioteksentralen (https://www.bibsen
 
 Additional documentation for OAI-PMH from Nasjonalbiblioteket (https://www.nb.no/):
 
-- **[Nasjonalbibliografien og spesialbibliografiene OAI-PMH API](https://bibliotekutvikling.no/kunnskapsorganisering/metadata-fra-nasjonalbiblioteket/hosting-av-nasjonalbibliografien-og-spesialbibliografien/)** (requires no authentication)
+-
+**[Nasjonalbibliografien og spesialbibliografiene OAI-PMH API](https://bibliotekutvikling.no/kunnskapsorganisering/metadata-fra-nasjonalbiblioteket/hosting-av-nasjonalbibliografien-og-spesialbibliografien/)**
+(requires no authentication)
 
 ### Bokbasen
 

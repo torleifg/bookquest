@@ -175,7 +175,7 @@ class BookRepositoryAdapter implements BookRepository {
 
     private List<Book> semanticSimilarity(Document document, int limit) {
         final SearchRequest searchRequest = SearchRequest.builder()
-                .query("passage: " + document.getText())
+                .query(document.getText())
                 .similarityThreshold(0.8)
                 .topK(limit)
                 .build();

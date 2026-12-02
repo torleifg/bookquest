@@ -59,6 +59,8 @@ class Harvester {
                 final GatewayResponse response = gateway.find(state);
 
                 if (response.books().isEmpty()) {
+                    stateService.update(serviceUri, response);
+
                     log.info("No books found polling {}. Backing off for {} seconds", response.requestUri(), backoffSeconds);
                     backoffRegistry.put(gateway, now.plusSeconds(backoffSeconds));
                     continue;
